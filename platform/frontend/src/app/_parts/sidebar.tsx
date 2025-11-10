@@ -51,11 +51,6 @@ interface MenuItem {
 
 const getNavigationItems = (isAuthenticated: boolean): MenuItem[] => {
   return [
-    {
-      title: "How security works",
-      url: "/test-agent",
-      icon: Info,
-    },
     ...(isAuthenticated
       ? [
           {
@@ -120,22 +115,12 @@ export function AppSidebar() {
   const { logo, isLoadingAppearance } = useOrgTheme() ?? {};
 
   const logoToShow = logo ? (
-    <div className="relative flex justify-center">
-      <div className="flex flex-col items-center gap-1">
-        <Image
-          src={logo || "/logo.png"}
-          alt="Organization logo"
-          width={200}
-          height={60}
-          className="object-contain h-12 w-full max-w-[calc(100vw-6rem)]"
-        />
-        <p className="text-[10px] text-muted-foreground">
-          Powered by Archestra
-        </p>
+    <div className="flex items-center justify-between px-2">
+      <div className="flex items-center gap-2">
+        <Image src={logo || "/logo.png"} alt="Logo" width={28} height={28} />
+        <span className="text-base font-semibold">Archestra.AI</span>
       </div>
-      <div className="absolute right-0 top-0">
-        <ColorModeToggle />
-      </div>
+      <ColorModeToggle />
     </div>
   ) : (
     <div className="flex items-center justify-between px-2">
@@ -192,71 +177,8 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
-
-        <SidebarGroup className="px-4">
-          <SidebarGroupLabel>Community</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <a
-                    href="https://github.com/archestra-ai/archestra"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Github />
-                    <span className="flex items-center gap-2">
-                      Star us on GitHub
-                      <span className="flex items-center gap-1 text-xs">
-                        <Star className="h-3 w-3" />
-                        {starCount}
-                      </span>
-                    </span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <a
-                    href="https://www.archestra.ai/docs/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <BookOpen />
-                    <span>Documentation</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <a
-                    href="https://join.slack.com/t/archestracommunity/shared_invite/zt-39yk4skox-zBF1NoJ9u4t59OU8XxQChg"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Slack />
-                    <span>Talk to developers</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton asChild>
-                  <a
-                    href="https://github.com/archestra-ai/archestra/issues/new"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <Bug />
-                    <span>Report a bug</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <DefaultCredentialsWarning />
         <SignedIn>
           <SidebarGroup className="mt-auto">
             <SidebarGroupContent>
