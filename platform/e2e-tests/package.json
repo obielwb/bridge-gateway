@@ -20,7 +20,7 @@
     "@shared": "workspace:*"
   },
   "devDependencies": {
-    "@playwright/test": "^1.56.1",
+    "@playwright/test": "^1.58.0",
     "@types/node": "^24.10.0"
   }
 }
